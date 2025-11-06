@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل البلاغ - تطبيق البلاغات المجتمعية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            direction: rtl;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+         /* الهيدر */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            background: #0c3a13;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: rgb(7, 36, 5);
+            cursor: pointer;
+        }
+
+        .header h1 {
+            color: white;
+            flex: 1;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        /* بطاقة البلاغ */
+        .report-detail-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            /* text-align: center; */
+        }
+
+        /* رأس البلاغ */
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #e9ecef;
+        }
+
+        .user-details h3 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .report-time {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .report-category {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .category-health { background: #0c3a13; }
+        .category-transport { background: #f39c12; }
+        .category-environment { background: #27ae60; }
+
+        /* حالة البلاغ */
+        .report-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #0c3a13;
+            color: white;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+            text-align: center;
+        }
+/* 
+        .status-active { background: #599b6a; color: white; }
+        .status-in-progress { background: #fff3cd; color: #856404; }
+        .status-resolved { background: #d1ecf1; color: #0c5460; } */
+
+        /* محتوى البلاغ */
+        .report-content {
+            margin-bottom: 20px;
+        }
+
+        .report-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .report-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .report-image {
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .report-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        /* الموقع */
+        .report-location {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .location-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #333;
+            text-align: left;
+        }
+
+        .location-map {
+            height: 150px;
+            background: #e9ecef;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+
+        /* شريط التنقل */
+        
+        /* شريط التنقل السفلي */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            border-top: 1px solid #eee;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #666;
+            font-size: 12px;
+            gap: 5px;
+        }
+
+        .nav-item.active {
+            color: #0c3a13;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+        
+        
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color:#0c3a13;
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        /* صفحة تفاصيل البلاغ */
+        .report-detail {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .detail-title {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .detail-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .report-meta {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .report-description {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .solutions-section {
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .solution-form {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-right: 4px solid var(--accent-color);
+        }
+        
+        .form-title {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .solution-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: row-reverse; /* المستخدم على اليمين */
+            align-items: flex-start;
+            gap: 15px;
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .solution-user {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 100px;
+        }
+        
+        .solution-user-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 8px;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .solution-user-name {
+            font-size: 0.9rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .solution-content {
+            flex: 1;
+        }
+        
+        .solution-text {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+        
+        .solution-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .vote-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            transition: all 0.3s;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .vote-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .agree-btn:hover {
+            color :#27ae60;
+            background-color: rgba(46, 204, 113, 0.1);
+        }
+        
+        .disagree-btn:hover {
+            color :#27ae60;
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+        
+        .vote-btn.active {
+            font-weight: bold;
+        }
+        
+        .agree-btn.active {
+            color :#266641;
+        }
+        
+        .disagree-btn.active {
+            color :#e74c3c;
+        }
+        
+        .votes-count {
+            background-color: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+        
+       
+        
+        
+        /* حالة البلاغ */
+        .report-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-in-progress {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-resolved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        /* أيقونات كبيرة للتنقل في هذه الصفحة */
+        .large-icons .nav-icon i {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <div class="header">
+        <button class="back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-right"></i>
+        </button>
+        <h1>تفاصيل البلاغ</h1>
+    </div>
+
+    <!-- تفاصيل البلاغ -->
+    <div class="report-detail-card">
+        <!-- رأس البلاغ -->
+        <div class="report-header">
+            <div class="user-info">
+                <img src="imge/OIP.jpg" alt="المستخدم" class="user-avatar">
+                <div class="user-details">
+                    <h3>محمد أحمد</h3>
+                    <span class="report-time">قبل ٣ ساعات</span>
+                </div>
+            </div>
+            <span class="report-category category-health">صحي</span>
+        </div>
+
+        <!-- حالة البلاغ -->
+        <div class="report-status">
+            <i class="fas fa-info-circle" style="color: #0c3a13;"></i>
+            <span>حالة البلاغ:</span>
+            <span class="status-badge status-active">قيد المراجعة</span>
+        </div>
+
+        <!-- محتوى البلاغ -->
+        <div class="report-content">
+            <h2 class="report-title">نقص أدوية في مستشفى المدينة</h2>
+            <p class="report-description">
+                نقص حاد في أدوية الضغط والسكري في الصيدلية الرئيسية بمستشفى المدينة. 
+                المرضى يعانون من صعوبة الحصول على الأدوية الأساسية منذ أكثر من أسبوع. 
+                نطلب التدخل العاجل لتوفير هذه الأدوية الضرورية.
+            </p>
+            <div class="report-image">
+                <img src="https://via.placeholder.com/400x250" alt="صورة البلاغ">
+            </div>
+        </div>
+
+        <!-- الموقع -->
+        <div class="report-location">
+            <div class="location-header">
+                <i class="fas fa-map-marker-alt" style="color: #e74c3c;"></i>
+                <span>موقع المشكلة</span>
+            </div>
+            <div class="location-map">
+                <i class="fas fa-map" style="font-size: 40px;"></i>
+                <span>خريطة الموقع</span>
+            </div>
+            <p style="margin-top: 10px; color: #666;">مستشفى المدينة - حي النخيل - شارع الملك فهد</p>
+        </div>
+
+       
+
+  
+            
+            <div class="solutions-section">
+                <h2 class="section-title">اقتراحات الحلول <span style="color: #666; font-size: 1rem;">(٣ مقترحات)</span></h2>
+                
+                <div class="solution-form">
+                    <h3 class="form-title"><i class="fas fa-lightbulb"></i> اقترح حلًا لهذه المشكلة</h3>
+                    <textarea class="form-control" rows="4" placeholder="اكتب اقتراحك للحل هنا..."></textarea>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> إضافة الاقتراح
+                    </button>
+                </div>
+                
+                <!-- اقتراح حل 1 -->
+                <div class="solution-item">
+                    <div class="solution-user">
+                        <img src="imge/OIP.jpg" alt="صورة المستخدم" class="solution-user-img">
+                        <span class="solution-user-name">أحمد محمد</span>
+                    </div>
+                    <div class="solution-content">
+                        <p class="solution-text">
+                            يمكن التواصل مع بلدية المنطقة وإبلاغهم بالمشكلة مع إرفاق الصور. 
+                            كما يمكن تنظيم حملة توقيع من سكان الحي لتسريع عملية الإصلاح، 
+                            ويمكن أيضًا التواصل مع الإعلام المحلي لتسليط الضوء على المشكلة.
+                        </p>
+                        <div class="solution-actions">
+                            <button class="vote-btn agree-btn active">
+                                <i class="fas fa-thumbs-up"></i> أوافق 
+                                <span class="votes-count">١٢</span>
+                            </button>
+                            <button class="vote-btn disagree-btn">
+                                <i class="fas fa-thumbs-down"></i> لا أوافق
+                                <span class="votes-count">٢</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- اقتراح حل 2 -->
+                <div class="solution-item">
+                    <div class="solution-user">
+                        <img src="imge/gilr.webp" alt="صورة المستخدم" class="solution-user-img">
+                        <span class="solution-user-name">فاطمة عبدالله</span>
+                    </div>
+                    <div class="solution-content">
+                        <p class="solution-text">
+                            يمكن وضع إشارات تحذيرية مؤقتة حول الحفرة لتجنب الحوادث حتى يتم إصلاحها. 
+                            كما يمكن تخصيص رقم للطوارئ للتبليغ عن مثل هذه المشكلات، وتكوين فريق متطوعين 
+                            من سكان الحي لمراقبة حالة الطرق والإبلاغ عن أي مشاكل جديدة.
+                        </p>
+                        <div class="solution-actions">
+                            <button class="vote-btn agree-btn">
+                                <i class="fas fa-thumbs-up"></i> أوافق 
+                                <span class="votes-count">٨</span>
+                            </button>
+                            <button class="vote-btn disagree-btn active">
+                                <i class="fas fa-thumbs-down"></i> لا أوافق
+                                <span class="votes-count">١</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- اقتراح حل 3 -->
+                <div class="solution-item">
+                    <div class="solution-user">
+                        <img src="imge/OIP.jpg" alt="صورة المستخدم" class="solution-user-img">
+                        <span class="solution-user-name">محمد الخير</span>
+                    </div>
+                    <div class="solution-content">
+                        <p class="solution-text">
+                            أقترح إنشاء مجموعة على تطبيق واتساب أو تليجرام لأهالي الحي للتبليغ الفوري 
+                            عن أي مشاكل في الطرق أو المرافق العامة. بهذه الطريقة يمكننا التحرك سريعًا 
+                            وتنبيه البلدية فور اكتشاف أي مشكلة.
+                        </p>
+                        <div class="solution-actions">
+                            <button class="vote-btn agree-btn">
+                                <i class="fas fa-thumbs-up"></i> أوافق 
+                                <span class="votes-count">٥</span>
+                            </button>
+                            <button class="vote-btn disagree-btn">
+                                <i class="fas fa-thumbs-down"></i> لا أوافق
+                                <span class="votes-count">٠</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+      <!-- شريط التنقل السفلي -->
+     <nav class="bottom-nav">
+         <a href="project.html" class="nav-item">
+            
+            <i class="fas fa-home"></i>
+            <span> المشاريع المنفذة</span>
+        </a>
+         <a href="Home.html" class="nav-item ">
+            <i class="fas fa-plus-circle"></i>
+            <span>بلاغ جديد</span>
+        </a>
+        <a href="detilesof.html" class="nav-item">
+            <i class="fas fa-map"></i>
+            <span>تفاصيل البلاغ </span>
+        </a>
+         <a href="profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>ملفي</span>
+        </a>
+         
+       
+    </nav>
+
+   
+    <script>
+        // تفعيل أزرار التصويت
+        document.querySelectorAll('.vote-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const isAgree = this.classList.contains('agree-btn');
+                const solutionItem = this.closest('.solution-item');
+                const agreeBtn = solutionItem.querySelector('.agree-btn');
+                const disagreeBtn = solutionItem.querySelector('.disagree-btn');
+                
+                if (isAgree) {
+                    if (this.classList.contains('active')) {
+                        this.classList.remove('active');
+                        // تقليل العدد
+                        const countSpan = this.querySelector('.votes-count');
+                        countSpan.textContent = parseInt(countSpan.textContent) - 1;
+                    } else {
+                        this.classList.add('active');
+                        disagreeBtn.classList.remove('active');
+                        // زيادة العدد
+                        const countSpan = this.querySelector('.votes-count');
+                        countSpan.textContent = parseInt(countSpan.textContent) + 1;
+                        
+                        // إذا كان زر عدم الموافقة نشط، نقلل منه
+                        if (disagreeBtn.classList.contains('active')) {
+                            disagreeBtn.classList.remove('active');
+                            const disagreeCount = disagreeBtn.querySelector('.votes-count');
+                            disagreeCount.textContent = parseInt(disagreeCount.textContent) - 1;
+                        }
+                    }
+                } else {
+                    if (this.classList.contains('active')) {
+                        this.classList.remove('active');
+                        // تقليل العدد
+                        const countSpan = this.querySelector('.votes-count');
+                        countSpan.textContent = parseInt(countSpan.textContent) - 1;
+                    } else {
+                        this.classList.add('active');
+                        agreeBtn.classList.remove('active');
+                        // زيادة العدد
+                        const countSpan = this.querySelector('.votes-count');
+                        countSpan.textContent = parseInt(countSpan.textContent) + 1;
+                        
+                        // إذا كان زر الموافقة نشط، نقلل منه
+                        if (agreeBtn.classList.contains('active')) {
+                            agreeBtn.classList.remove('active');
+                            const agreeCount = agreeBtn.querySelector('.votes-count');
+                            agreeCount.textContent = parseInt(agreeCount.textContent) - 1;
+                        }
+                    }
+                }
+            });
+        });
+        
+        // زر العودة للصفحة الرئيسية
+        document.getElementById('backToHome').addEventListener('click', function() {
+            alert('سيتم العودة إلى الصفحة الرئيسية');
+            // في التطبيق الحقيقي: window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

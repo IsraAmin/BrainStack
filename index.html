@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صوت المجتمع - تسجيل الدخول</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0c3a13;
+            --secondary-color: #599b6a;
+            
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+        }
+
+        /* الجانب الأيسر - الصورة */
+        .left-section {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .slogan {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 400px;
+        }
+
+        /* الجانب الأيمن - نموذج التسجيل */
+        .right-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            padding: 40px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            opacity: 0.7;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(46, 134, 171, 0.1);
+        }
+
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember-me input {
+            margin-left: 8px;
+        }
+
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition:  0.7s;
+        }
+
+        .login-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .signup-link a {
+            color :#599b6a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* للتجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            
+            .left-section {
+                padding: 30px 20px;
+                min-height: 200px;
+            }
+            
+            .right-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الجانب الأيسر للصورة أو المحتوى -->
+    <div class="left-section">
+        <div><img src="imge/sign.png " ></div>
+        
+
+        <div class="logo">صوت المجتمع</div>
+        <div class="slogan">
+            "مكان واحد لتغيير مجتمعك للأفضل. شارك بلاغاتك واقتراحاتك وساهم في صنع التغيير"
+        </div>
+    </div>
+
+    <!-- الجانب الأيمن لنموذج التسجيل -->
+    <div class="right-section">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>مرحبا بك</h1>
+                <p>سجل الدخول لمتابعة مساهمتك في المجتمع</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف أو البريد الإلكتروني</label>
+                    
+                    <input type="text" id="phone" placeholder="أدخل رقم الهاتف أو البريد الإلكتروني">
+                    
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور">
+                </div>
+                
+                <div class="options-row">
+                    <div class="remember-me">
+                        <input type="checkbox" id="anonymous">
+                        <label for="anonymous">تسجيل دخول مجهول</label>
+                    </div>
+                    
+                    <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                </div>
+                <!-- <a href="Home.html"> -->
+                <!-- <button type="submit" class="login-btn">تسجيل الدخول</button> -->
+                
+                <a href="Home.html" class="login-btn">تسجيل الدخول</a>
+                
+                <div class="signup-link">
+                    <p>ليس لديك حساب؟ <a href="new-account.html">سجل الآن</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+     
+    
+</body>
+</html>
